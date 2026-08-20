@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌱 Plant Doctor AI - Smart Plant Disease Diagnosis & Botanical Care</title>
+  <meta name="description" content="Instant AI-powered plant disease diagnosis, organic treatment recommendations, symptom checker, and smart care guides for healthy, thriving plants.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS
+       ========================================================================== */
+    :root {
+      --primary-900: #064e3b;
+      --primary-800: #065f46;
+      --primary-700: #047857;
+      --primary-600: #059669;
+      --primary-500: #10b981;
+      --primary-400: #34d399;
+      --primary-300: #6ee7b7;
+      --primary-200: #a7f3d0;
+      --primary-100: #d1fae5;
+      --primary-50:  #ecfdf5;
+
+      --emerald-dark: #07271e;
+      --emerald-glow: rgba(16, 185, 129, 0.25);
+      
+      --accent-amber: #f59e0b;
+      --accent-amber-light: #fef3c7;
+      --accent-red: #ef4444;
+      --accent-red-light: #fee2e2;
+      --accent-blue: #3b82f6;
+      --accent-blue-light: #dbeafe;
+
+      --bg-main: #f8faf9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-glass: rgba(255, 255, 255, 0.85);
+      
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --text-light: #6b7280;
+      --text-inv: #ffffff;
+
+      --border-color: #e5e7eb;
+      --border-focus: #10b981;
+      
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px -2px rgba(6, 78, 59, 0.08), 0 2px 6px -1px rgba(0,0,0,0.04);
+      --shadow-lg: 0 12px 28px -4px rgba(6, 78, 59, 0.12), 0 4px 12px -2px rgba(0,0,0,0.05);
+      --shadow-glow: 0 0 25px rgba(16, 185, 129, 0.35);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #0a1310;
+      --bg-surface: #101e19;
+      --bg-card: #142721;
+      --bg-card-glass: rgba(20, 39, 33, 0.85);
+      
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-light: #9ca3af;
+      --text-inv: #ffffff;
+
+      --border-color: #1f3b32;
+      --border-focus: #34d399;
+      
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md: 0 6px 16px rgba(0,0,0,0.5);
+      --shadow-lg: 0 16px 36px rgba(0,0,0,0.6);
+    }
+
+    /* ==========================================================================
+       BASE RESETS & TYPOGRAPHY
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--text-main);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .font-serif {
+      font-family: var(--font-heading);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      outline: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================================== */
+    .top-bar {
+      background: linear-gradient(90deg, #064e3b, #059669, #065f46);
+      color: #ffffff;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-live {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-live::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background-color: #34d399;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-card-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--primary-700);
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .logo {
+      color: var(--primary-400);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary-600);
+    }
+
+    [data-theme="dark"] .nav-links a:hover, [data-theme="dark"] .nav-links a.active {
+      color: var(--primary-400);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--primary-500);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-icon {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-icon:hover {
+      background: var(--primary-50);
+      border-color: var(--primary-400);
+      color: var(--primary-600);
+    }
+
+    [data-theme="dark"] .btn-icon:hover {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--primary-500);
+      color: var(--primary-300);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--primary-700);
+      border: 1.5px solid var(--primary-300);
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .btn-secondary {
+      color: var(--primary-300);
+      border-color: var(--primary-700);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-50);
+      border-color: var(--primary-500);
+    }
+
+    [data-theme="dark"] .btn-secondary:hover {
+      background: rgba(16, 185, 129, 0.15);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      padding: 60px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-glow {
+      position: absolute;
+      top: -100px;
+      right: 5%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-50);
+      border: 1px solid var(--primary-200);
+      color: var(--primary-800);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    [data-theme="dark"] .hero-pill {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: var(--primary-300);
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .feature-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .feature-tag svg {
+      color: var(--primary-500);
+    }
+
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-600);
+    }
+
+    [data-theme="dark"] .stat-item h3 {
+      color: var(--primary-400);
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Hero Quick Diagnosis Card */
+    .hero-quick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .card-header-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--primary-100);
+      color: var(--primary-800);
+    }
+
+    [data-theme="dark"] .status-badge {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--primary-300);
+    }
+
+    /* ==========================================================================
+       SCANNER SECTION (AI LEAF DIAGNOSIS)
+       ========================================================================== */
+    .section-wrapper {
+      padding: 60px 0;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary-600);
+      margin-bottom: 8px;
+    }
+
+    [data-theme="dark"] .section-subtitle {
+      color: var(--primary-400);
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    .scanner-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .scanner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 2px dashed var(--primary-400);
+      background: var(--primary-50);
+      border-radius: var(--radius-md);
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="dark"] .dropzone {
+      background: rgba(16, 185, 129, 0.04);
+      border-color: var(--primary-700);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary-600);
+      background: var(--primary-100);
+      transform: scale(1.01);
+    }
+
+    [data-theme="dark"] .dropzone:hover, [data-theme="dark"] .dropzone.dragover {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--primary-500);
+    }
+
+    .dropzone-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--bg-surface);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-600);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .dropzone h4 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .dropzone p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Sample Selector */
+    .sample-leaves-wrap {
+      margin-top: 20px;
+    }
+
+    .sample-leaves-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sample-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .sample-chip:hover {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+      color: var(--primary-700);
+    }
+
+    [data-theme="dark"] .sample-chip:hover {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary-300);
+    }
+
+    /* Live Preview & Scanning Animation */
+    .preview-box {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #000000;
+      min-height: 280px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-box.active {
+      display: flex;
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Scanner Laser Effect */
+    .scan-laser {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #34d399, #10b981, transparent);
+      box-shadow: 0 0 15px #10b981, 0 0 30px #34d399;
+      animation: scanLaser 2s infinite ease-in-out;
+      display: none;
+      z-index: 10;
+    }
+
+    @keyframes scanLaser {
+      0% { top: 0%; opacity: 0.8; }
+      50% { top: 96%; opacity: 1; }
+      100% { top: 0%; opacity: 0.8; }
+    }
+
+    .scan-overlay-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.15) 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: none;
+      z-index: 5;
+    }
+
+    .bounding-box {
+      position: absolute;
+      border: 2px solid #34d399;
+      background: rgba(52, 211, 153, 0.15);
+      border-radius: 6px;
+      display: none;
+      z-index: 8;
+      animation: pulseBorder 1.5s infinite alternate;
+    }
+
+    .bounding-label {
+      position: absolute;
+      top: -24px;
+      left: 0;
+      background: #064e3b;
+      color: #34d399;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    @keyframes pulseBorder {
+      0% { border-color: #34d399; box-shadow: 0 0 8px rgba(52,211,153,0.3); }
+      100% { border-color: #f59e0b; box-shadow: 0 0 16px rgba(245,158,11,0.5); }
+    }
+
+    /* Diagnosis Results Area */
+    .diagnosis-result-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .result-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100%;
+      min-height: 320px;
+      color: var(--text-muted);
+      padding: 20px;
+    }
+
+    .result-placeholder svg {
+      color: var(--primary-300);
+      margin-bottom: 16px;
+    }
+
+    .diagnosis-details {
+      display: none;
+    }
+
+    .diagnosis-details.visible {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .diag-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 14px;
+    }
+
+    .diag-title-area h3 {
+      font-size: 1.4rem;
+      color: var(--text-main);
+    }
+
+    .diag-botanical {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .confidence-meter {
+      text-align: right;
+    }
+
+    .confidence-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-600);
+    }
+
+    [data-theme="dark"] .confidence-val {
+      color: var(--primary-400);
+    }
+
+    .severity-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      margin-top: 4px;
+    }
+
+    .sev-critical { background: var(--accent-red-light); color: var(--accent-red); }
+    .sev-moderate { background: var(--accent-amber-light); color: #b45309; }
+    .sev-healthy  { background: var(--primary-100); color: var(--primary-800); }
+
+    .diag-section {
+      background: var(--bg-main);
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .diag-section h5 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+    }
+
+    .diag-section ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .diag-section ul li {
+      margin-bottom: 4px;
+    }
+
+    .diag-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       SYMPTOM DIAGNOSTIC WIZARD
+       ========================================================================== */
+    .wizard-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .wizard-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .wizard-step-col label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .wizard-select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .wizard-select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .symptom-tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .symptom-checkbox {
+      display: none;
+    }
+
+    .symptom-label {
+      padding: 8px 16px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .symptom-checkbox:checked + .symptom-label {
+      background: var(--primary-600);
+      color: #ffffff;
+      border-color: var(--primary-600);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .wizard-btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+
+    .wizard-result-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--bg-main);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--primary-500);
+      display: none;
+    }
+
+    .wizard-result-box.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* ==========================================================================
+       DISEASE & PEST ENCYCLOPEDIA
+       ========================================================================== */
+    .search-filter-bar {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      position: relative;
+      min-width: 260px;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 48px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-pill {
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--primary-600);
+      color: #ffffff;
+      border-color: var(--primary-600);
+    }
+
+    .disease-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .disease-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .disease-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-300);
+    }
+
+    .disease-card-img-wrap {
+      height: 180px;
+      background: #111;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .disease-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .disease-card:hover .disease-card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .disease-cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(6, 78, 59, 0.85);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .disease-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .disease-body h4 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .disease-pathogen {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .disease-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .quick-cure-box {
+      background: var(--bg-main);
+      border-left: 3px solid var(--primary-500);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       SMART CARE & WATERING CALCULATOR
+       ========================================================================== */
+    .calculator-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .calc-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .calc-field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .calc-field select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .calc-result-card {
+      background: linear-gradient(135deg, var(--primary-800), var(--primary-900));
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(6, 78, 59, 0.35);
+    }
+
+    .calc-result-card::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.25) 0%, transparent 70%);
+      top: -50px;
+      right: -50px;
+    }
+
+    .calc-water-val {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1;
+      margin: 12px 0 6px;
+    }
+
+    .calc-schedule-sub {
+      font-size: 0.95rem;
+      color: var(--primary-100);
+      margin-bottom: 18px;
+    }
+
+    .calc-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 14px;
+      text-align: left;
+    }
+
+    .calc-stat-sub-item h6 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-300);
+    }
+
+    .calc-stat-sub-item p {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       ASK PLANT DOCTOR (AI CHAT WIDGET)
+       ========================================================================== */
+    .chat-section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .chat-avatar {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-600);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .chat-messages {
+      height: 320px;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-msg {
+      max-width: 80%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .msg-bot {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      background: var(--primary-600);
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-quick-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chat-chip {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chat-chip:hover {
+      background: var(--primary-50);
+      border-color: var(--primary-400);
+      color: var(--primary-700);
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 18px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer.site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 60px 0 24px;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h5 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-col ul a:hover {
+      color: var(--primary-600);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .scanner-grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.4rem; }
+      .nav-links { display: none; }
+      .wizard-steps { grid-template-columns: 1fr; }
+      .calc-form { grid-template-columns: 1fr; }
+      .hero-stats-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Modal / Alert Notification */
+    .toast-notice {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #064e3b;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .toast-notice.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <span class="badge-live">LIVE AI</span>
+    <span>🌿 PlantDoc Neural Engine v3.0 Active • 98.4% Diagnostic Accuracy across 120+ Plant Species</span>
+  </div>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v8"></path>
+            <path d="m4.93 10.93 1.41 1.41"></path>
+            <path d="M2 18h2"></path>
+            <path d="M20 18h2"></path>
+            <path d="m19.07 10.93-1.41 1.41"></path>
+            <path d="M22 22H2"></path>
+            <path d="m16 6-4 4-4-4"></path>
+            <path d="M16 18a4 4 0 0 0-8 0"></path>
+          </svg>
+        </div>
+        <span>PlantDoc<span style="color:var(--primary-500);">.ai</span></span>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#scanner" class="active">AI Scanner</a></li>
+          <li><a href="#symptom-checker">Symptom Checker</a></li>
+          <li><a href="#encyclopedia">Disease Library</a></li>
+          <li><a href="#care-calc">Care Calculator</a></li>
+          <li><a href="#ask-doctor">Doctor Chat</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <svg id="themeMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 0 1 1-9-9Z"></path></svg>
+          <svg id="themeSun" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+        </button>
+        <a href="#scanner" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          Diagnose Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Smart Plant Pathology & Health Engine
+        </div>
+        <h1 class="hero-title font-serif">
+          Your Personal <span class="highlight">AI Plant Doctor</span> in Your Pocket.
+        </h1>
+        <p class="hero-description">
+          Snap a leaf photo or pick symptoms to instantly diagnose diseases, pests, and nutrient deficiencies. Get organic remedies, watering schedules, and preventive care in seconds.
+        </p>
+
+        <div class="hero-features">
+          <div class="feature-tag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Instant Leaf Image Scan
+          </div>
+          <div class="feature-tag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            100% Organic & Chemical Cures
+          </div>
+          <div class="feature-tag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Smart Watering Calculator
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="#scanner" class="btn-primary" style="padding: 12px 28px; font-size: 1rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            Upload Plant Leaf
+          </a>
+          <a href="#symptom-checker" class="btn-secondary" style="padding: 12px 24px; font-size: 1rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            Check Symptoms
+          </a>
+        </div>
+
+        <div class="hero-stats-row">
+          <div class="stat-item">
+            <h3>98.4%</h3>
+            <p>Diagnostic Accuracy</p>
+          </div>
+          <div class="stat-item">
+            <h3>120+</h3>
+            <p>Plant Species Supported</p>
+          </div>
+          <div class="stat-item">
+            <h3>50+</h3>
+            <p>Fungal & Pest Pathogens</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick interactive card -->
+      <div class="hero-quick-card">
+        <div class="card-header-badge">
+          <span style="font-weight: 700; font-size: 0.95rem;">⚡ Quick Health Check</span>
+          <span class="status-badge">AI Ready</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+          Try diagnosing right now with common sample leaf infections:
+        </p>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="sample-chip" style="width: 100%; justify-content: space-between;" onclick="loadSample('tomato-blight')">
+            <span>🍅 <strong>Tomato</strong> - Late Blight (Fungal)</span>
+            <span style="color: var(--accent-red); font-weight:700;">Critical</span>
+          </button>
+          <button class="sample-chip" style="width: 100%; justify-content: space-between;" onclick="loadSample('rose-blackspot')">
+            <span>🌹 <strong>Rose</strong> - Black Spot Disease</span>
+            <span style="color: var(--accent-amber); font-weight:700;">Moderate</span>
+          </button>
+          <button class="sample-chip" style="width: 100%; justify-content: space-between;" onclick="loadSample('monstera-burn')">
+            <span>🪴 <strong>Monstera</strong> - Leaf Scorch / Sunburn</span>
+            <span style="color: var(--primary-600); font-weight:700;">Mild</span>
+          </button>
+          <button class="sample-chip" style="width: 100%; justify-content: space-between;" onclick="loadSample('citrus-miner')">
+            <span>🍋 <strong>Citrus</strong> - Leaf Miner Infestation</span>
+            <span style="color: var(--accent-amber); font-weight:700;">Pest</span>
+          </button>
+          <button class="sample-chip" style="width: 100%; justify-content: space-between;" onclick="loadSample('healthy-basil')">
+            <span>🌿 <strong>Sweet Basil</strong> - Pristine & Healthy</span>
+            <span style="color: var(--primary-500); font-weight:700;">Optimal</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 1: AI LEAF SCANNER
+       ========================================================================== -->
+  <section id="scanner" class="section-wrapper">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">Computer Vision Pathology</div>
+        <h2 class="section-title font-serif">Instant AI Leaf Diagnostic Scanner</h2>
+        <p class="section-desc">Drop an image of an affected leaf, stem, or fruit to run deep convolutional analysis.</p>
+      </div>
+
+      <div class="scanner-container">
+        <div class="scanner-grid">
+          
+          <!-- Upload & Preview Box -->
+          <div>
+            <!-- Dropzone -->
+            <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
+              <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileUpload(event)">
+              <div class="dropzone-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <h4>Drop Leaf Photo or Click to Browse</h4>
+              <p>Supports JPG, PNG, WEBP files up to 10MB</p>
+              <button class="btn-secondary" type="button" style="pointer-events: none;">Select File</button>
+            </div>
+
+            <!-- Preview Box with Scan Lasers & Bounding Boxes -->
+            <div id="previewBox" class="preview-box">
+              <img id="previewImg" class="preview-img" src="" alt="Scanned Plant Leaf">
+              <div id="scanLaser" class="scan-laser"></div>
+              <div id="scanGrid" class="scan-overlay-grid"></div>
+              <div id="boundingBox" class="bounding-box">
+                <span id="boundingLabel" class="bounding-label">Fungal Lesion</span>
+              </div>
+            </div>
+
+            <!-- Samples Selector below upload -->
+            <div class="sample-leaves-wrap">
+              <div class="sample-leaves-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                Or select a test leaf sample:
+              </div>
+              <div class="sample-chips">
+                <button class="sample-chip" onclick="loadSample('tomato-blight')">🍅 Tomato Blight</button>
+                <button class="sample-chip" onclick="loadSample('rose-blackspot')">🌹 Rose Spot</button>
+                <button class="sample-chip" onclick="loadSample('monstera-burn')">🪴 Monstera Scorch</button>
+                <button class="sample-chip" onclick="loadSample('citrus-miner')">🍋 Citrus Miner</button>
+                <button class="sample-chip" onclick="loadSample('healthy-basil')">🌿 Healthy Basil</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagnosis Details Result Card -->
+          <div class="diagnosis-result-card">
+            
+            <!-- Default Placeholder -->
+            <div id="resultPlaceholder" class="result-placeholder">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V17a1 1 0 0 1-2 0v-.07A8 8 0 0 1 4.07 10H4a1 1 0 0 1 0-2h.07A8 8 0 0 1 11 4.07V4a1 1 0 0 1 2 0v.07A8 8 0 0 1 19.93 11H20a1 1 0 0 1 0 2h-.07A8 8 0 0 1 13 16.93z"></path>
+              </svg>
+              <h4>No Scan Performed Yet</h4>
+              <p>Upload a plant photo or click a test sample above to see the AI diagnostic report with tailored organic remedies.</p>
+            </div>
+
+            <!-- Scanning in progress banner -->
+            <div id="scanningProgress" style="display:none; text-align:center; padding: 40px 0;">
+              <div style="font-size: 2.2rem; margin-bottom: 12px; animation: spin 2s linear infinite; display: inline-block;">🔬</div>
+              <h4 id="scanStatusText" style="margin-bottom: 6px;">Analyzing Leaf Chlorophyll & Lesions...</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Comparing against 150,000+ pathology image samples...</p>
+            </div>
+
+            <!-- Active Diagnosis Content -->
+            <div id="diagnosisDetails" class="diagnosis-details">
+              
+              <div class="diag-header">
+                <div class="diag-title-area">
+                  <h3 id="diagDiseaseName">Late Blight (Phytophthora)</h3>
+                  <div id="diagBotanicalName" class="diag-botanical">Host: Solanum lycopersicum (Tomato)</div>
+                  <span id="diagSeverityBadge" class="severity-tag sev-critical">Critical Severity</span>
+                </div>
+                <div class="confidence-meter">
+                  <div id="diagConfidence" class="confidence-val">97.8%</div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Match Confidence</span>
+                </div>
+              </div>
+
+              <!-- Cause / Pathogen Overview -->
+              <div class="diag-section">
+                <h5>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                  Pathogen & Cause
+                </h5>
+                <p id="diagCauseText" style="font-size: 0.88rem; color: var(--text-muted);"></p>
+              </div>
+
+              <!-- Organic Remedies -->
+              <div class="diag-section">
+                <h5>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary-600);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  🌿 Recommended Organic Remedies
+                </h5>
+                <ul id="diagOrganicList"></ul>
+              </div>
+
+              <!-- Preventative Care & Recovery -->
+              <div class="diag-section">
+                <h5>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-blue);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  🛡️ Preventive Plan & Watering
+                </h5>
+                <ul id="diagPreventList"></ul>
+              </div>
+
+              <div class="diag-actions">
+                <button class="btn-primary" style="flex:1;" onclick="showToast('📋 Prescription saved to Garden Journal!')">
+                  Save to Journal
+                </button>
+                <button class="btn-secondary" onclick="document.getElementById('ask-doctor').scrollIntoView({behavior:'smooth'})">
+                  Ask Doctor Chat
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 2: SYMPTOM DIAGNOSTIC WIZARD
+       ========================================================================== -->
+  <section id="symptom-checker" class="section-wrapper" style="background: var(--bg-surface);">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">No Photo? No Problem</div>
+        <h2 class="section-title font-serif">Smart Symptom Diagnostic Wizard</h2>
+        <p class="section-desc">Select what you observe on your plant to pinpoint the exact issue.</p>
+      </div>
+
+      <div class="wizard-card">
+        
+        <div class="wizard-steps">
+          <div class="wizard-step-col">
+            <label for="plantCategory">1. Plant Category</label>
+            <select id="plantCategory" class="wizard-select">
+              <option value="houseplant">🪴 Houseplants (Monstera, Pothos, Snake)</option>
+              <option value="vegetables">🍅 Vegetables (Tomatoes, Peppers, Cucumbers)</option>
+              <option value="fruit">🍋 Fruit Trees (Citrus, Apples, Berries)</option>
+              <option value="flowers">🌹 Flowering Ornamentals (Roses, Orchids)</option>
+              <option value="succulents">🌵 Succulents & Cacti</option>
+            </select>
+          </div>
+
+          <div class="wizard-step-col">
+            <label for="affectedPart">2. Affected Plant Part</label>
+            <select id="affectedPart" class="wizard-select">
+              <option value="leaves-upper">Upper / New Leaves</option>
+              <option value="leaves-lower">Lower / Older Leaves</option>
+              <option value="stem">Main Stem & Branches</option>
+              <option value="roots">Roots & Soil Surface</option>
+              <option value="fruit-flower">Flowers, Buds & Fruit</option>
+            </select>
+          </div>
+
+          <div class="wizard-step-col">
+            <label for="waterEnv">3. Recent Environment</label>
+            <select id="waterEnv" class="wizard-select">
+              <option value="normal">Normal indoor ambient (40-50% humidity)</option>
+              <option value="heavy-water">Soil stays soggy / High moisture</option>
+              <option value="dry-sun">Intense direct sun / Dry air</option>
+              <option value="cold-draft">AC vent / Cold window draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 12px; font-weight: 700; font-size: 0.9rem;">
+          4. Select All Observed Symptoms:
+        </div>
+
+        <div class="symptom-tag-grid">
+          <label>
+            <input type="checkbox" class="symptom-checkbox" value="yellowing">
+            <span class="symptom-label">🍂 Yellowing Leaves (Chlorosis)</span>
+          </label>
+          <label>
+            <input type="checkbox" class="symptom-checkbox" value="brown-tips">
+            <span class="symptom-label">🤎 Crispy Brown Tips/Edges</span>
+          </label>
+          <label>
+            <input type="checkbox" class="symptom-checkbox" value="white-powder">
+            <span class="symptom-label">⚪ White Powdery Coating</span>
+          </label>
+          <label>
+            <input type="checkbox" class="symptom-checkbox" value="black-spots">
+            <span class="symptom-label">⚫ Dark Circular Spots</span>
+          </label>
+          <label>
+            <input type="checkbox" class="symptom-checkbox" value="drooping">
+            <span class="symptom-label">🥀 Drooping / Limp Stems</span>
+          </label>
+          <label>
+            <input type="checkbox" class="symptom-checkbox" value="webbing">
+            <span class="symptom-label">🕸️ Fine Silk Webbing / Tiny Mites</span>
+          </label>
+          <label>
+            <input type="checkbox" class="symptom-checkbox" value="sticky-sap">
+            <span class="symptom-label">🍯 Sticky Residue (Honeydew)</span>
+          </label>
+          <label>
+            <input type="checkbox" class="symptom-checkbox" value="stunted">
+            <span class="symptom-label">🌱 Stunted New Growth</span>
+          </label>
+        </div>
+
+        <div class="wizard-btn-row">
+          <button class="btn-secondary" onclick="resetWizard()">Reset</button>
+          <button class="btn-primary" onclick="runSymptomDiagnostic()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Analyze Symptoms
+          </button>
+        </div>
+
+        <!-- Wizard Diagnostic Result -->
+        <div id="wizardResult" class="wizard-result-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h4 id="wizResultTitle" style="color: var(--primary-700); font-size: 1.25rem;">Diagnosis: Overwatering & Root Hypoxia</h4>
+            <span id="wizMatchRate" class="status-badge" style="background: var(--primary-100); color: var(--primary-800);">94% Symptom Match</span>
+          </div>
+          <p id="wizResultDesc" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
+            Your plant's roots are suffocating due to excess water retention. Lower leaves turn pale yellow while remaining soft.
+          </p>
+          <div style="background: var(--bg-surface); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <strong style="font-size: 0.85rem; color: var(--primary-700);">Immediate Action Required:</strong>
+            <p id="wizAction" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+              Allow the top 2 inches of soil to completely dry out. Ensure pot drainage holes are clear. Aerate soil with a wooden chopstick.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 3: DISEASE & PEST ENCYCLOPEDIA
+       ========================================================================== -->
+  <section id="encyclopedia" class="section-wrapper">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">Botanical Pathology Library</div>
+        <h2 class="section-title font-serif">Plant Disease & Pest Encyclopedia</h2>
+        <p class="section-desc">Search through comprehensive guides, pathogen identification, and cure protocols.</p>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="search-filter-bar">
+        <div class="search-input-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="diseaseSearch" class="search-input" placeholder="Search disease name (e.g. Mildew, Spider Mites, Rust)..." oninput="filterDiseases()">
+        </div>
+
+        <div class="category-pills">
+          <button class="cat-pill active" onclick="setCategory('all', this)">All Ailments</button>
+          <button class="cat-pill" onclick="setCategory('fungal', this)">🍄 Fungal</button>
+          <button class="cat-pill" onclick="setCategory('bacterial', this)">🦠 Bacterial</button>
+          <button class="cat-pill" onclick="setCategory('pest', this)">🐛 Pests</button>
+          <button class="cat-pill" onclick="setCategory('nutrient', this)">🧪 Nutrient Deficiencies</button>
+        </div>
+      </div>
+
+      <!-- Disease Cards Grid -->
+      <div class="disease-grid" id="diseaseGrid">
+        
+        <!-- Card 1: Powdery Mildew -->
+        <div class="disease-card" data-category="fungal" data-name="powdery mildew fungus">
+          <div class="disease-card-img-wrap">
+            <svg style="width:100%; height:100%; background: linear-gradient(135deg, #1e3a2b, #2d5a43);" viewBox="0 0 300 180">
+              <circle cx="150" cy="90" r="45" fill="#e2e8f0" opacity="0.35" />
+              <circle cx="120" cy="70" r="25" fill="#f8fafc" opacity="0.4" />
+              <circle cx="180" cy="100" r="30" fill="#f8fafc" opacity="0.4" />
+              <path d="M70,140 Q150,40 230,140" stroke="#34d399" stroke-width="3" fill="none" />
+            </svg>
+            <span class="disease-cat-badge">Fungal Disease</span>
+          </div>
+          <div class="disease-body">
+            <h4>Powdery Mildew</h4>
+            <div class="disease-pathogen">Erysiphales sp.</div>
+            <p>Causes a distinctive flour-like white dusting on leaves, curling edges, and reduced photosynthesis.</p>
+            <div class="quick-cure-box">
+              🌿 Cure: 1 tbsp baking soda + 1 tsp neem oil in 1L water spray.
+            </div>
+            <button class="btn-secondary" style="font-size: 0.8rem; padding: 6px 12px;" onclick="quickDiagnoseCard('Powdery Mildew', 'Fungal powder covering leaf surfaces.', 'Apply potassium bicarbonate or neem spray every 5 days.')">View Treatment</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Spider Mites -->
+        <div class="disease-card" data-category="pest" data-name="spider mites web pests">
+          <div class="disease-card-img-wrap">
+            <svg style="width:100%; height:100%; background: linear-gradient(135deg, #3b2014, #5c351f);" viewBox="0 0 300 180">
+              <path d="M100,50 L200,130 M200,50 L100,130 M150,30 L150,150" stroke="#f59e0b" stroke-width="1.5" opacity="0.4" />
+              <circle cx="140" cy="80" r="4" fill="#ef4444" />
+              <circle cx="160" cy="95" r="3.5" fill="#ef4444" />
+              <circle cx="135" cy="110" r="4" fill="#ef4444" />
+            </svg>
+            <span class="disease-cat-badge" style="background: rgba(180, 83, 9, 0.85);">Pest Infestation</span>
+          </div>
+          <div class="disease-body">
+            <h4>Spider Mites</h4>
+            <div class="disease-pathogen">Tetranychidae family</div>
+            <p>Tiny red/yellow arachnids spinning delicate webs under leaves, causing speckling and yellow bronzing.</p>
+            <div class="quick-cure-box">
+              🌿 Cure: Isopropyl alcohol wipe + insecticidal soap rinse. Increase humidity.
+            </div>
+            <button class="btn-secondary" style="font-size: 0.8rem; padding: 6px 12px;" onclick="quickDiagnoseCard('Spider Mites', 'Microscopic mites puncturing leaf cells.', 'Wipe foliage with neem oil; spray cold water regularly.')">View Treatment</button>
+          </div>
+        </div>
+
+        <!-- Card 3: Bacterial Leaf Spot -->
+        <div class="disease-card" data-category="bacterial" data-name="bacterial leaf spot xanthomonas">
+          <div class="disease-card-img-wrap">
+            <svg style="width:100%; height:100%; background: linear-gradient(135deg, #1f2937, #111827);" viewBox="0 0 300 180">
+              <circle cx="110" cy="80" r="18" fill="#000000" stroke="#f59e0b" stroke-width="3" />
+              <circle cx="180" cy="100" r="14" fill="#000000" stroke="#f59e0b" stroke-width="3" />
+              <circle cx="150" cy="60" r="10" fill="#000000" stroke="#f59e0b" stroke-width="2" />
+            </svg>
+            <span class="disease-cat-badge" style="background: rgba(220, 38, 38, 0.85);">Bacterial</span>
+          </div>
+          <div class="disease-body">
+            <h4>Bacterial Leaf Spot</h4>
+            <div class="disease-pathogen">Xanthomonas campestris</div>
+            <p>Water-soaked angular lesions with distinctive yellow halos. Highly contagious in damp, humid conditions.</p>
+            <div class="quick-cure-box">
+              🌿 Cure: Remove affected foliage, sanitize shears, apply copper bactericide.
+            </div>
+            <button class="btn-secondary" style="font-size: 0.8rem; padding: 6px 12px;" onclick="quickDiagnoseCard('Bacterial Leaf Spot', 'Water-soaked spots with yellow chlorotic rings.', 'Isolate plant; apply liquid copper spray; avoid overhead watering.')">View Treatment</button>
+          </div>
+        </div>
+
+        <!-- Card 4: Nitrogen Deficiency -->
+        <div class="disease-card" data-category="nutrient" data-name="nitrogen deficiency yellow leaves">
+          <div class="disease-card-img-wrap">
+            <svg style="width:100%; height:100%; background: linear-gradient(135deg, #713f12, #a16207);" viewBox="0 0 300 180">
+              <path d="M80,140 C120,40 180,40 220,140" fill="#ca8a04" opacity="0.7" />
+              <path d="M150,140 L150,40" stroke="#fef08a" stroke-width="2" />
+            </svg>
+            <span class="disease-cat-badge" style="background: rgba(202, 138, 4, 0.85);">Nutrient Deficiency</span>
+          </div>
+          <div class="disease-body">
+            <h4>Nitrogen Deficiency</h4>
+            <div class="disease-pathogen">Mobile N Depletion</div>
+            <p>Older bottom leaves turn uniform light yellow while veins remain faint. Growth becomes slender and pale.</p>
+            <div class="quick-cure-box">
+              🌿 Cure: Balanced organic 10-10-10 liquid fertilizer or blood meal boost.
+            </div>
+            <button class="btn-secondary" style="font-size: 0.8rem; padding: 6px 12px;" onclick="quickDiagnoseCard('Nitrogen Deficiency', 'Gradual chlorosis starting from lowest leaves.', 'Feed with balanced nitrogen-rich organic fish emulsion.')">View Treatment</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 4: SMART CARE & WATERING CALCULATOR
+       ========================================================================== -->
+  <section id="care-calc" class="section-wrapper" style="background: var(--bg-surface);">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">Plant Hydration & Sunlight AI</div>
+        <h2 class="section-title font-serif">Smart Care & Watering Frequency Calculator</h2>
+        <p class="section-desc">Calculate exact hydration rhythms tailored to your specific plant, pot volume, and sunlight.</p>
+      </div>
+
+      <div class="calculator-container">
+        <div class="calc-grid">
+          
+          <!-- Inputs -->
+          <div class="calc-form">
+            <div class="calc-field">
+              <label for="calcPlantType">Species / Plant Variety</label>
+              <select id="calcPlantType" onchange="computeWateringSchedule()">
+                <option value="monstera">Monstera Deliciosa</option>
+                <option value="snake">Snake Plant (Sansevieria)</option>
+                <option value="pothos">Golden Pothos / Epipremnum</option>
+                <option value="fiddle">Fiddle Leaf Fig (Ficus)</option>
+                <option value="succulent">Echeveria / Succulents</option>
+                <option value="peace-lily">Peace Lily (Spathiphyllum)</option>
+                <option value="tomato">Potted Tomato / Veggies</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <label for="calcLight">Sunlight Exposure</label>
+              <select id="calcLight" onchange="computeWateringSchedule()">
+                <option value="bright-indirect">Bright Indirect (Near window)</option>
+                <option value="direct">Direct Full Sun (4+ hrs beam)</option>
+                <option value="medium">Medium Ambient Light</option>
+                <option value="low">Low Light / Office Light</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <label for="calcPotSize">Pot Diameter</label>
+              <select id="calcPotSize" onchange="computeWateringSchedule()">
+                <option value="small">Small (4" - 6" / 10-15 cm)</option>
+                <option value="medium" selected>Medium (7" - 10" / 18-25 cm)</option>
+                <option value="large">Large (12"+ / 30+ cm)</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <label for="calcSeason">Current Season</label>
+              <select id="calcSeason" onchange="computeWateringSchedule()">
+                <option value="summer">Spring / Summer (Active Growth)</option>
+                <option value="winter">Fall / Winter (Dormancy)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Output Card -->
+          <div class="calc-result-card">
+            <span style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary-200);">Optimal Watering Cycle</span>
+            <div id="calcWaterDays" class="calc-water-val">Every 7-9 Days</div>
+            <div id="calcScheduleSub" class="calc-schedule-sub">Check top 2" of soil before each pour</div>
+
+            <div class="calc-stats-row">
+              <div class="calc-stat-sub-item">
+                <h6>Target Humidity</h6>
+                <p id="calcHumidity">55% - 70%</p>
+              </div>
+              <div class="calc-stat-sub-item">
+                <h6>Moisture Level</h6>
+                <p id="calcMoistureTip">Dry 50% down</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 5: ASK PLANT DOCTOR (AI CHAT)
+       ========================================================================== -->
+  <section id="ask-doctor" class="section-wrapper">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-subtitle">24/7 Botanical AI Expert</div>
+        <h2 class="section-title font-serif">Ask the Plant Doctor</h2>
+        <p class="section-desc">Type your plant question or tap any common prompt for instant treatment instructions.</p>
+      </div>
+
+      <div class="chat-section-card">
+        <div class="chat-header">
+          <div class="chat-avatar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V17a1 1 0 0 1-2 0v-.07A8 8 0 0 1 4.07 10H4a1 1 0 0 1 0-2h.07A8 8 0 0 1 11 4.07V4a1 1 0 0 1 2 0v.07A8 8 0 0 1 19.93 11H20a1 1 0 0 1 0 2h-.07A8 8 0 0 1 13 16.93z"></path></svg>
+          </div>
+          <div>
+            <h4 style="font-size: 1.05rem;">Dr. Flora AI</h4>
+            <span style="font-size: 0.8rem; color: var(--primary-600); font-weight: 600;">● Online & Diagnostic Ready</span>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg msg-bot">
+            Hello gardener! 🌱 I'm your AI Plant Doctor. Ask me anything about drooping leaves, yellowing foliage, pest eradication, repotting, or soil mixes!
+          </div>
+        </div>
+
+        <div class="chat-quick-chips">
+          <button class="chat-chip" onclick="sendQuickPrompt('Why are my Monstera leaves turning yellow with brown spots?')">🍂 Monstera yellow leaves</button>
+          <button class="chat-chip" onclick="sendQuickPrompt('How do I eliminate fungus gnats organically?')">🪰 Get rid of gnats</button>
+          <button class="chat-chip" onclick="sendQuickPrompt('How to save an overwatered succulent?')">🌵 Save overwatered succulent</button>
+          <button class="chat-chip" onclick="sendQuickPrompt('Best homemade organic fertilizer recipe?')">🧪 Organic fertilizer recipe</button>
+        </div>
+
+        <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+          <input type="text" id="chatInput" class="chat-input" placeholder="Ask about symptoms, pruning, soil, or fertilizers...">
+          <button type="submit" class="btn-primary" style="padding: 10px 22px;">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 14px;">
+            <div class="logo-icon">🌱</div>
+            <span>PlantDoc.ai</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 320px;">
+            Empowering plant lovers, urban gardeners, and farmers with AI-driven botanical health diagnostics and sustainable organic care.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Features</h5>
+          <ul>
+            <li><a href="#scanner">AI Leaf Scanner</a></li>
+            <li><a href="#symptom-checker">Symptom Wizard</a></li>
+            <li><a href="#encyclopedia">Disease Encyclopedia</a></li>
+            <li><a href="#care-calc">Watering Calculator</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Plant Guides</h5>
+          <ul>
+            <li><a href="#encyclopedia">Monstera & Tropicals</a></li>
+            <li><a href="#encyclopedia">Vegetable Garden Care</a></li>
+            <li><a href="#encyclopedia">Orchid Rehabilitation</a></li>
+            <li><a href="#encyclopedia">Pest Prevention Rules</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Botanical Ethics</h5>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Always prioritize organic, non-toxic bio-fungicides to preserve pollinators and beneficial insects.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 PlantDoc AI Web Application. Built with Django & Modern Web Standards.</div>
+        <div style="display: flex; gap: 16px;">
+          <a href="#scanner">Back to Scanner</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms of Care</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification element -->
+  <div id="toast" class="toast-notice">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toastMsg">Action completed!</span>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION LOGIC
+       ========================================================================== */
+  -->
+  <script>
+    /* ==========================================================================
+       DATABASE OF SAMPLES & PATHOLOGIES
+       ========================================================================== */
+    const SAMPLE_DATABASE = {
+      'tomato-blight': {
+        name: 'Late Blight (Phytophthora)',
+        botanical: 'Host: Solanum lycopersicum (Tomato)',
+        confidence: '98.2%',
+        severity: 'Critical Severity',
+        severityClass: 'sev-critical',
+        cause: 'Phytophthora infestans (Oomycete water mold). Thrives in humid, cool to moderate conditions with wet leaf surfaces.',
+        organic: [
+          'Prune and destroy all infected leaves immediately (do not compost).',
+          'Spray with copper octanoate fungicide or liquid copper every 7 days.',
+          'Apply Bacillus subtilis bio-fungicide to suppress spore proliferation.'
+        ],
+        prevent: [
+          'Drip irrigate at the soil line — avoid all overhead foliage watering.',
+          'Mulch around tomato base to stop soil splashback during rain.',
+          'Space plants 24-36 inches apart for robust airflow.'
+        ],
+        box: { top: '25%', left: '20%', width: '55%', height: '50%', label: 'Late Blight Spores (98%)' },
+        svgBg: 'linear-gradient(135deg, #451a03, #78350f)'
+      },
+      'rose-blackspot': {
+        name: 'Rose Black Spot Disease',
+        botanical: 'Host: Rosa rubiginosa (Rose)',
+        confidence: '96.5%',
+        severity: 'Moderate Severity',
+        severityClass: 'sev-moderate',
+        cause: 'Diplocarpon rosae fungus. Causes circular black spots with feathery edges on upper leaf surfaces, followed by chlorotic yellow halos.',
+        organic: [
+          'Apply cold-pressed Neem Oil spray (0.5% concentration) every 7-10 days.',
+          'Baking soda solution: 1 tbsp sodium bicarbonate + 1 tsp horticultural oil per gallon of water.',
+          'Clean fallen autumn leaves around rose canes to eliminate overwintering spores.'
+        ],
+        prevent: [
+          'Water roses early in the morning so sun dries leaf surfaces swiftly.',
+          'Prune inward-facing branches to open up the center of the shrub.'
+        ],
+        box: { top: '30%', left: '35%', width: '35%', height: '35%', label: 'Diplocarpon Lesion (96%)' },
+        svgBg: 'linear-gradient(135deg, #1c1917, #44403c)'
+      },
+      'monstera-burn': {
+        name: 'Sunburn & Moisture Stress',
+        botanical: 'Host: Monstera deliciosa (Swiss Cheese Plant)',
+        confidence: '94.8%',
+        severity: 'Mild / Environmental',
+        severityClass: 'sev-healthy',
+        cause: 'Excessive direct UV radiation and low ambient humidity (<40%), causing tissue cellular collapse and crispy bleached margins.',
+        organic: [
+          'Relocate plant 3-5 feet back from direct south/west facing windows.',
+          'Do not cut off the leaf unless >60% is scorched; it still produces vital energy.',
+          'Run an ultrasonic humidifier to raise ambient moisture to 60%.'
+        ],
+        prevent: [
+          'Provide filtered bright indirect sunlight through sheer curtains.',
+          'Keep potting substrate evenly aerated with orchid bark and perlite.'
+        ],
+        box: { top: '15%', left: '25%', width: '50%', height: '60%', label: 'UV Cell Necrosis (95%)' },
+        svgBg: 'linear-gradient(135deg, #14532d, #166534)'
+      },
+      'citrus-miner': {
+        name: 'Citrus Leafminer Infestation',
+        botanical: 'Host: Citrus limon (Lemon / Lime)',
+        confidence: '95.1%',
+        severity: 'Pest Alert',
+        severityClass: 'sev-moderate',
+        cause: 'Phyllocnistis citrella larvae tunneling serpentine translucent mines through the epidermal layers of tender young citrus leaves.',
+        organic: [
+          'Spray cold-pressed Azadirachtin / Neem extract at dusk to disrupt larvae development.',
+          'Introduce beneficial parasitic wasps (Cirrospilus or Diglyphus spp.).',
+          'Hang citrus pheromone traps to capture adult moths.'
+        ],
+        prevent: [
+          'Avoid heavy late-summer nitrogen fertilization which triggers vulnerable soft flushes.',
+          'Prune heavily infested branch tips and bag securely.'
+        ],
+        box: { top: '20%', left: '15%', width: '65%', height: '45%', label: 'Serpentine Larval Mine' },
+        svgBg: 'linear-gradient(135deg, #713f12, #ca8a04)'
+      },
+      'healthy-basil': {
+        name: 'Vibrant & Healthy Foliage',
+        botanical: 'Host: Ocimum basilicum (Sweet Basil)',
+        confidence: '99.4%',
+        severity: 'Optimal Health',
+        severityClass: 'sev-healthy',
+        cause: 'Optimal photosynthesis, balanced nutrient absorption, clean cell wall structure, and zero pathogen markers detected.',
+        organic: [
+          'Continue regular harvesting by pinching above leaf nodes to promote bushiness.',
+          'Maintain 6-8 hours of bright sunlight and well-draining soil.'
+        ],
+        prevent: [
+          'Ensure continuous airflow to prevent downy mildew.',
+          'Water in morning when top 1 inch of soil dries out.'
+        ],
+        box: { top: '10%', left: '10%', width: '80%', height: '80%', label: 'Healthy Chlorophyll Matrix (99%)' },
+        svgBg: 'linear-gradient(135deg, #064e3b, #059669)'
+      }
+    };
+
+    /* ==========================================================================
+       SCANNER & FILE UPLOAD LOGIC
+       ========================================================================== */
+    function loadSample(sampleKey) {
+      const data = SAMPLE_DATABASE[sampleKey];
+      if (!data) return;
+
+      document.getElementById('scanner').scrollIntoView({ behavior: 'smooth' });
+
+      // Generate visual placeholder data url for preview
+      const svgCode = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+          <rect width="100%" height="100%" fill="url(#g)"/>
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#064e3b"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <circle cx="300" cy="180" r="110" fill="#047857" opacity="0.6"/>
+          <path d="M220,240 Q300,80 380,240" stroke="#34d399" stroke-width="4" fill="none"/>
+          <text x="300" y="185" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">${data.name}</text>
+          <text x="300" y="215" font-family="sans-serif" font-size="14" fill="#a7f3d0" text-anchor="middle">${data.botanical}</text>
+        </svg>
+      `;
+      const blob = new Blob([svgCode], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+
+      startDiagnosticSimulation(url, data);
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        // Randomly pick a realistic diagnosis
+        const samples = Object.keys(SAMPLE_DATABASE);
+        const randomKey = samples[Math.floor(Math.random() * samples.length)];
+        const data = SAMPLE_DATABASE[randomKey];
+        startDiagnosticSimulation(e.target.result, data);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startDiagnosticSimulation(imgSrc, diagData) {
+      const dropzone = document.getElementById('dropzone');
+      const previewBox = document.getElementById('previewBox');
+      const previewImg = document.getElementById('previewImg');
+      const scanLaser = document.getElementById('scanLaser');
+      const scanGrid = document.getElementById('scanGrid');
+      const boundingBox = document.getElementById('boundingBox');
+      const boundingLabel = document.getElementById('boundingLabel');
+
+      const placeholder = document.getElementById('resultPlaceholder');
+      const progress = document.getElementById('scanningProgress');
+      const details = document.getElementById('diagnosisDetails');
+
+      // 1. Show preview & hide dropzone
+      previewImg.src = imgSrc;
+      previewBox.classList.add('active');
+      dropzone.style.display = 'none';
+
+      // 2. Start laser scan & UI animations
+      scanLaser.style.display = 'block';
+      scanGrid.style.display = 'block';
+      boundingBox.style.display = 'none';
+
+      placeholder.style.display = 'none';
+      details.classList.remove('visible');
+      progress.style.display = 'block';
+
+      const scanSteps = [
+        "Analyzing leaf pigmentation & lesions...",
+        "Cross-referencing fungal & pest taxonomy...",
+        "Calculating pathogen confidence scores..."
+      ];
+      let stepIdx = 0;
+      const stepInterval = setInterval(() => {
+        if (stepIdx < scanSteps.length) {
+          document.getElementById('scanStatusText').textContent = scanSteps[stepIdx];
+          stepIdx++;
+        }
+      }, 600);
+
+      // 3. Complete scan after 2 seconds
+      setTimeout(() => {
+        clearInterval(stepInterval);
+        scanLaser.style.display = 'none';
+        scanGrid.style.display = 'none';
+        progress.style.display = 'none';
+
+        // Position bounding box
+        if (diagData.box) {
+          boundingBox.style.top = diagData.box.top;
+          boundingBox.style.left = diagData.box.left;
+          boundingBox.style.width = diagData.box.width;
+          boundingBox.style.height = diagData.box.height;
+          boundingLabel.textContent = diagData.box.label;
+          boundingBox.style.display = 'block';
+        }
+
+        // Fill diagnosis details
+        document.getElementById('diagDiseaseName').textContent = diagData.name;
+        document.getElementById('diagBotanicalName').textContent = diagData.botanical;
+        
+        const sevBadge = document.getElementById('diagSeverityBadge');
+        sevBadge.textContent = diagData.severity;
+        sevBadge.className = 'severity-tag ' + diagData.severityClass;
+
+        document.getElementById('diagConfidence').textContent = diagData.confidence;
+        document.getElementById('diagCauseText').textContent = diagData.cause;
+
+        // Lists
+        const organicList = document.getElementById('diagOrganicList');
+        organicList.innerHTML = '';
+        diagData.organic.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          organicList.appendChild(li);
+        });
+
+        const preventList = document.getElementById('diagPreventList');
+        preventList.innerHTML = '';
+        diagData.prevent.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          preventList.appendChild(li);
+        });
+
+        details.classList.add('visible');
+        showToast(`✅ Diagnosis Complete: ${diagData.name}`);
+      }, 2000);
+    }
+
+    /* Drag & Drop event bindings */
+    const dz = document.getElementById('dropzone');
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dz.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dz.classList.add('dragover');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dz.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+      }, false);
+    });
+
+    dz.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      if (files.length > 0) {
+        document.getElementById('fileInput').files = files;
+        handleFileUpload({ target: { files: files } });
+      }
+    });
+
+    /* ==========================================================================
+       SYMPTOM CHECKER LOGIC
+       ========================================================================== */
+    function runSymptomDiagnostic() {
+      const selected = Array.from(document.querySelectorAll('.symptom-checkbox:checked')).map(cb => cb.value);
+      const cat = document.getElementById('plantCategory').value;
+      const env = document.getElementById('waterEnv').value;
+      const resultBox = document.getElementById('wizardResult');
+
+      if (selected.length === 0) {
+        alert('Please check at least 1 symptom observed on your plant.');
+        return;
+      }
+
+      let title = "Diagnosis: Environmental Stress & Moisture Imbalance";
+      let match = "91% Match";
+      let desc = "The symptoms point towards uneven watering cycles combined with humidity fluctuations.";
+      let action = "Ensure pot drains freely. Aerate the root zone and avoid drastic light shifts.";
+
+      if (selected.includes('white-powder')) {
+        title = "Diagnosis: Powdery Mildew (Erysiphaceae)";
+        match = "97% Match";
+        desc = "Fungal spore colonies are establishing on leaf surfaces. Common in dry leaves with high relative air humidity.";
+        action = "Prune infected growth. Spray with potassium bicarbonate or diluted neem oil solution every 5 days.";
+      } else if (selected.includes('webbing')) {
+        title = "Diagnosis: Two-Spotted Spider Mite Infestation";
+        match = "98% Match";
+        desc = "Spider mites thrive in dry, warm environments and rapidly suck chlorophyll from leaf cells.";
+        action = "Rinse leaves under lukewarm shower. Apply insecticidal soap or pure neem oil to the undersides of foliage.";
+      } else if (selected.includes('black-spots') && env === 'heavy-water') {
+        title = "Diagnosis: Fungal Leaf Spot / Anthracnose";
+        match = "95% Match";
+        desc = "Prolonged wet leaf surfaces have enabled fungal mycelium to penetrate plant epidermal cells.";
+        action = "Isolate plant. Apply liquid copper fungicide. Water strictly at soil level.";
+      } else if (selected.includes('yellowing') && env === 'heavy-water') {
+        title = "Diagnosis: Overwatering & Early Root Hypoxia";
+        match = "96% Match";
+        desc = "Soil is waterlogged, suffocating roots and impeding nitrogen uptake, resulting in lower leaf chlorosis.";
+        action = "Stop watering immediately. Allow the root ball to dry out. Repot into coarse, perlite-rich substrate if rot is detected.";
+      } else if (selected.includes('brown-tips') && env === 'dry-sun') {
+        title = "Diagnosis: Leaf Scorch & Low Humidity Desiccation";
+        match = "93% Match";
+        desc = "Moisture transpiration from leaf margins exceeds root water absorption speed under intense sun/heat.";
+        action = "Move plant to filtered indirect sunlight. Mist regularly or group with other plants to raise humidity.";
+      }
+
+      document.getElementById('wizResultTitle').textContent = title;
+      document.getElementById('wizMatchRate').textContent = match;
+      document.getElementById('wizResultDesc').textContent = desc;
+      document.getElementById('wizAction').textContent = action;
+
+      resultBox.classList.add('active');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('🔍 Symptom Analysis Finished');
+    }
+
+    function resetWizard() {
+      document.querySelectorAll('.symptom-checkbox').forEach(cb => cb.checked = false);
+      document.getElementById('wizardResult').classList.remove('active');
+    }
+
+    /* ==========================================================================
+       DISEASE ENCYCLOPEDIA FILTER
+       ========================================================================== */
+    function filterDiseases() {
+      const query = document.getElementById('diseaseSearch').value.toLowerCase();
+      const activePill = document.querySelector('.cat-pill.active');
+      const currentCat = activePill ? activePill.getAttribute('data-cat') || 'all' : 'all';
+      
+      const cards = document.querySelectorAll('.disease-card');
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        const cat = card.getAttribute('data-category');
+        const matchesQuery = name.includes(query);
+        const matchesCat = (currentCat === 'all' || cat === currentCat);
+
+        if (matchesQuery && matchesCat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function setCategory(category, buttonEl) {
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      buttonEl.classList.add('active');
+      buttonEl.setAttribute('data-cat', category);
+      filterDiseases();
+    }
+
+    function quickDiagnoseCard(name, desc, treatment) {
+      alert(`🌿 ${name}\n\nPathology: ${desc}\n\nRecommended Rx: ${treatment}`);
+    }
+
+    /* ==========================================================================
+       CARE & WATERING CALCULATOR LOGIC
+       ========================================================================== */
+    function computeWateringSchedule() {
+      const plant = document.getElementById('calcPlantType').value;
+      const light = document.getElementById('calcLight').value;
+      const pot = document.getElementById('calcPotSize').value;
+      const season = document.getElementById('calcSeason').value;
+
+      let baseDays = 7;
+      let humidity = "50% - 65%";
+      let moistureTip = "Top 2 inches dry";
+
+      // Plant adjustments
+      if (plant === 'snake' || plant === 'succulent') {
+        baseDays = 16;
+        humidity = "30% - 50%";
+        moistureTip = "100% dry throughout pot";
+      } else if (plant === 'peace-lily' || plant === 'tomato') {
+        baseDays = 4;
+        humidity = "60% - 75%";
+        moistureTip = "Top 0.5 inch dry";
+      } else if (plant === 'fiddle') {
+        baseDays = 9;
+        humidity = "55% - 70%";
+        moistureTip = "Top 2-3 inches dry";
+      }
+
+      // Light modifiers
+      if (light === 'direct') baseDays -= 2;
+      if (light === 'low') baseDays += 4;
+
+      // Pot modifiers
+      if (pot === 'small') baseDays -= 1;
+      if (pot === 'large') baseDays += 3;
+
+      // Season modifiers
+      if (season === 'winter') baseDays += 4;
+
+      if (baseDays < 2) baseDays = 2;
+
+      document.getElementById('calcWaterDays').textContent = `Every ${baseDays}-${baseDays + 2} Days`;
+      document.getElementById('calcHumidity').textContent = humidity;
+      document.getElementById('calcMoistureTip').textContent = moistureTip;
+    }
+
+    /* ==========================================================================
+       AI DOCTOR CHAT BOT
+       ========================================================================== */
+    const BOT_RESPONSES = {
+      'yellow': "Yellowing leaves are most frequently caused by overwatering or poor drainage. Check if lower leaves feel soft or mushy. Allow top 2 inches of soil to dry out completely before your next watering cycle.",
+      'gnat': "To get rid of fungus gnats organically:\n1. Allow soil to dry out 2-3 inches deep between waterings.\n2. Water with 'Mosquito Bits' tea (Bacillus thuringiensis israelensis / BTI).\n3. Place yellow sticky traps near soil level.",
+      'succulent': "To revive an overwatered succulent:\n1. Unpot immediately and gently brush away damp soil.\n2. Inspect roots; trim any black, mushy, rotted root fibers.\n3. Let the plant air-dry on a paper towel for 48 hours.\n4. Repot in 70% perlite/grit + 30% cactus soil mix and withhold water for 1 week.",
+      'fertilizer': "Homemade organic fertilizer blend:\n• Banana peel tea (steep peels in water for 48h for potassium boost)\n• Crushed eggshells (slow-release calcium)\n• Diluted worm castings or compost tea (microbes & nitrogen)",
+      'default': "Dr. Flora: To give the most accurate botanical diagnosis, check for: (1) Soil moisture depth, (2) Light exposure, and (3) Any signs of tiny webbing or black spots under leaf undersides. Try our AI Scanner above for instant leaf scanning!"
+    };
+
+    function sendQuickPrompt(promptText) {
+      document.getElementById('chatInput').value = promptText;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function handleChatSubmit(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatMessages = document.getElementById('chatMessages');
+
+      // Append user msg
+      const userDiv = document.createElement('div');
+      userDiv.className = 'chat-msg msg-user';
+      userDiv.textContent = text;
+      chatMessages.appendChild(userDiv);
+      input.value = '';
+
+      // Auto scroll
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Simulated Bot typing
+      setTimeout(() => {
+        const lower = text.toLowerCase();
+        let reply = BOT_RESPONSES['default'];
+
+        if (lower.includes('yellow') || lower.includes('monstera')) reply = BOT_RESPONSES['yellow'];
+        else if (lower.includes('gnat') || lower.includes('fly')) reply = BOT_RESPONSES['gnat'];
+        else if (lower.includes('succulent') || lower.includes('overwater')) reply = BOT_RESPONSES['succulent'];
+        else if (lower.includes('fertilizer') || lower.includes('recipe')) reply = BOT_RESPONSES['fertilizer'];
+
+        const botDiv = document.createElement('div');
+        botDiv.className = 'chat-msg msg-bot';
+        botDiv.textContent = reply;
+        chatMessages.appendChild(botDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 700);
+    }
+
+    /* ==========================================================================
+       THEME TOGGLE & TOAST UTILITIES
+       ========================================================================== */
+    const themeBtn = document.getElementById('themeToggle');
+    const moonIcon = document.getElementById('themeMoon');
+    const sunIcon = document.getElementById('themeSun');
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        moonIcon.style.display = 'block';
+        sunIcon.style.display = 'none';
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        moonIcon.style.display = 'none';
+        sunIcon.style.display = 'block';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      moonIcon.style.display = 'none';
+      sunIcon.style.display = 'block';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    // Initialize Calculator default state
+    computeWateringSchedule();
+  </script>
+</body>
+</html>
